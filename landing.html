@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sales Analytics Portal | Executive Summary</title>
+
+  <!-- Bootstrap 5 (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand-900:#0B1320;
+      --brand-800:#111B2E;
+      --brand-700:#1B2A44;
+      --brand-100:#EAF2FF;
+      --accent:#4F8CFF;
+      --accent-2:#22C55E;
+      --warn:#F59E0B;
+      --danger:#EF4444;
+    }
+
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--brand-900), var(--brand-800));
+      color: #F5F7FB;
+    }
+
+    /* Header */
+    header{
+      background: radial-gradient(1000px 500px at 20% 0%, rgba(79,140,255,.25), transparent 60%),
+                  radial-gradient(800px 400px at 90% 30%, rgba(34,197,94,.18), transparent 55%);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .brand-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      padding:.4rem .7rem;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(8px);
+      font-size: .9rem;
+    }
+    .brand-dot{
+      width:10px;height:10px;border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79,140,255,.25);
+    }
+
+    /* Cards */
+    .kpi-card{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      overflow: hidden;
+      position: relative;
+      min-height: 120px;
+    }
+    .kpi-card:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+      border-color: rgba(79,140,255,.35);
+    }
+    .kpi-strip{
+      position:absolute; inset: 0 auto 0 0; width: 6px;
+      background: var(--accent);
+      opacity: .9;
+    }
+    .kpi-strip.green{ background: var(--accent-2); }
+    .kpi-strip.warn{ background: var(--warn); }
+    .kpi-strip.danger{ background: var(--danger); }
+
+    .muted{
+      color: rgba(245,247,251,.75);
+    }
+
+    /* Table styling */
+    .table-wrap{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    table.table thead th{
+      background: rgba(79,140,255,.18) !important;
+      color:#F5F7FB !important;
+      border-bottom: 1px solid rgba(255,255,255,.12) !important;
+    }
+    table.table tbody tr:nth-child(odd){
+      background: rgba(255,255,255,.03);
+    }
+    table.table td, table.table th{
+      border-color: rgba(255,255,255,.10) !important;
+    }
+
+    /* Buttons hover */
+    .btn-ghost{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+      color: #F5F7FB;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn-ghost:hover{
+      transform: translateY(-1px);
+      background: rgba(79,140,255,.18);
+      border-color: rgba(79,140,255,.35);
+      color: #FFFFFF;
+    }
+
+    /* Image frame */
+    .img-frame{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .img-frame img{
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 576px){
+      h1{ font-size: 1.5rem; }
+      .lead{ font-size: 1rem; }
+      .kpi-card{ min-height: 110px; }
+      .table-responsive{ font-size: .95rem; }
+    }
+
+    /* Anchor offset for sticky header feel */
+    section{ scroll-margin-top: 90px; }
+  </style>
+</head>
+
+<body>
+  <!-- Header (semantic) -->
+  <header class="py-4">
+    <div class="container">
+      <nav class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="brand-badge">
+          <span class="brand-dot"></span>
+          <strong>Sales Analytics Portal</strong>
+          <span class="muted">| Executive Summary</span>
+        </div>
+
+        <div class="d-flex gap-2">
+          <a class="btn btn-ghost btn-sm" href="#kpis">KPIs</a>
+          <a class="btn btn-ghost btn-sm" href="#top5">Top 5 Products</a>
+          <a class="btn btn-ghost btn-sm" href="#insights">Insights</a>
+          <a class="btn btn-ghost btn-sm" href="#dashboard">Dashboard</a>
+        </div>
+      </nav>
+
+      <div class="mt-4">
+        <h1 class="mb-2">Sales Insights</h1>
+        <p class="lead muted mb-0">
+          A lightweight web portal summarizing key analytical results from PostgreSQL + Python (EDA).
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main (semantic) -->
+  <main class="py-5">
+    <div class="container">
+
+      <!-- KPI Cards -->
+      <section id="kpis" class="mb-5">
+        <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-3">
+          <div>
+            <h2 class="mb-1">Key KPIs</h2>
+            <p class="muted mb-0">High-level metrics to understand performance at a glance.</p>
+          </div>
+
+          <button id="toggleDetailsBtn" class="btn btn-ghost">
+            Toggle KPI Details
+          </button>
+        </div>
+
+        <div class="row g-3">
+          <!-- KPI 1 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="kpi-card p-3">
+              <div class="kpi-strip"></div>
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="muted">Category Leader</div>
+                  <div class="fs-4 fw-bold">Snack</div>
+                </div>
+                <span class="badge text-bg-primary">#1</span>
+              </div>
+              <div class="mt-2">
+                <div class="fs-5 fw-semibold">41.56%</div>
+                <div class="muted kpi-details">Share of total sales revenue.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 2 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="kpi-card p-3">
+              <div class="kpi-strip green"></div>
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="muted">Discounted Sales</div>
+                  <div class="fs-4 fw-bold">1,584,234</div>
+                </div>
+                <span class="badge text-bg-success">Volume</span>
+              </div>
+              <div class="mt-2">
+                <div class="fs-6 fw-semibold">Avg Ticket: 16,922.82</div>
+                <div class="muted kpi-details">Discounts boost volume but lower average ticket.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 3 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="kpi-card p-3">
+              <div class="kpi-strip warn"></div>
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="muted">Non-Discounted Sales</div>
+                  <div class="fs-4 fw-bold">400,935</div>
+                </div>
+                <span class="badge text-bg-warning">Ticket</span>
+              </div>
+              <div class="mt-2">
+                <div class="fs-6 fw-semibold">Avg Ticket: 18,966.08</div>
+                <div class="muted kpi-details">Higher ticket value without discounts.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 4 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="kpi-card p-3">
+              <div class="kpi-strip danger"></div>
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="muted">Seasonal Peak</div>
+                  <div class="fs-4 fw-bold">Dec 2025</div>
+                </div>
+                <span class="badge text-bg-danger">Peak</span>
+              </div>
+              <div class="mt-2">
+                <div class="fs-6 fw-semibold">Followed by Jan drop</div>
+                <div class="muted kpi-details">Strong seasonality in monthly sales trend.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top 5 Products Table -->
+      <section id="top5" class="mb-5">
+        <h2 class="mb-1">Top 5 Products by Sales</h2>
+        <p class="muted mb-3">Summary table extracted from SQL (hardcoded for this portal).</p>
+
+        <div class="table-wrap">
+          <div class="table-responsive">
+            <table class="table table-dark table-striped table-hover mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Rank</th>
+                  <th scope="col">Product</th>
+                  <th scope="col">Category</th>
+                  <th scope="col" class="text-end">Total Sold Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Replace these rows with your actual top 5 values -->
+                <tr>
+                  <td>1</td><td>Té</td><td>Bebida</td><td class="text-end">2,871,348,136</td>
+                </tr>
+                <tr>
+                  <td>2</td><td>Galletas</td><td>Snack</td><td class="text-end">2,868,542,664</td>
+                </tr>
+                <tr>
+                  <td>3</td><td>Yogurt</td><td>Abarrotes</td><td class="text-end">2,868,215,072</td>
+                </tr>
+                <tr>
+                  <td>4</td><td>Mantequilla</td><td>Hogar</td><td class="text-end">2,864,539,943</td>
+                </tr>
+                <tr>
+                  <td>5</td><td>Gaseosa</td><td>Snack</td><td class="text-end">2,864,320,812</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mt-3 d-flex flex-wrap gap-2">
+          <button class="btn btn-ghost" id="downloadBtn">Download Table as CSV</button>
+          <a class="btn btn-ghost" href="#insights">Go to Insights</a>
+        </div>
+      </section>
+
+      <!-- Insights List -->
+      <section id="insights" class="mb-5">
+        <h2 class="mb-1">Actionable Insights</h2>
+        <p class="muted mb-3">Key findings translated into business actions.</p>
+
+        <div class="row g-3">
+          <div class="col-12 col-lg-7">
+            <div class="p-4 kpi-card">
+              <div class="kpi-strip"></div>
+              <h3 class="h5 mb-3">Top 3 Insights</h3>
+              <ul class="mb-0">
+                <li class="mb-2">
+                  <strong>Category Concentration:</strong> Snacks drive a large share of revenue, increasing dependency risk.
+                  <em>Recommendation:</em> Protect the category while diversifying growth in mid-performing categories.
+                </li>
+                <li class="mb-2">
+                  <strong>High Price, Lower Rotation:</strong> Some higher-priced products sell less frequently, affecting turnover.
+                  <em>Recommendation:</em> Use targeted bundles/promotions to improve rotation without eroding pricing.
+                </li>
+                <li>
+                  <strong>Discount Trade-off:</strong> Discounts increase volume and total sales but reduce average ticket value.
+                  <em>Recommendation:</em> Apply discounts strategically with thresholds/bundles to protect margins.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="p-4 kpi-card">
+              <div class="kpi-strip green"></div>
+              <h3 class="h5 mb-2">Next Steps</h3>
+              <ol class="mb-0">
+                <li class="mb-2">Validate margins by discount level (e.g., 5%, 10%, 15%).</li>
+                <li class="mb-2">Extend time-series analysis (more months) for stronger forecasting.</li>
+                <li>Segment customers and regions for targeted campaigns.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+
+      <!-- Dashboard Image -->
+      <section id="dashboard" class="mb-5">
+        <h2 class="mb-1">Total Sales Comparison: Discounted vs Non-Discounted Transactions</h2>
+        <p class="muted mb-3">
+          
+        </p>
+
+        <div class="img-frame">
+          <!-- Screenshot file -->
+          <img src="imagen.png" alt="Power BI Dashboard Screenshot (placeholder)">
+        </div>
+
+        <p class="muted mt-2 mb-0">
+          The chart shows a clear trade-off between transaction volume and average ticket size
+  when discounts are applied.
+        </p>
+      </section>
+
+      <!-- Mini Executive Summary -->
+      <section id="summary" class="mb-3">
+        <h2 class="mb-1">Executive Summary</h2>
+        <p class="muted">
+          The analysis indicates strong category-driven sales behavior (Snacks leading revenue), meaningful seasonality, and a clear discount trade-off:
+          discounts boost volume but reduce average ticket value. Recommendations prioritize protecting key revenue drivers while diversifying categories,
+          optimizing promotions, and improving product rotation strategies.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer (semantic) -->
+  <footer class="py-4" style="border-top:1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.15);">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="muted">© 2026 · Sales Analytics Portal</div>
+      <div class="muted">Built with Bootstrap · HTML · CSS · JS</div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener("click", (e) => {
+        const target = document.querySelector(a.getAttribute("href"));
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    // Toggle KPI details visibility
+    const toggleBtn = document.getElementById("toggleDetailsBtn");
+    toggleBtn.addEventListener("click", () => {
+      document.querySelectorAll(".kpi-details").forEach(el => {
+        el.style.display = (el.style.display === "none") ? "block" : "none";
+      });
+    });
+
+    // Download Top 5 table as CSV (simple JS)
+    const downloadBtn = document.getElementById("downloadBtn");
+    downloadBtn.addEventListener("click", () => {
+      const rows = [
+        ["Rank","Product","Category","Total Sold Amount"],
+        ["1","Tea","Bebida","8745120"],
+        ["2","Cookies","Snack","8612430"],
+        ["3","Yogurt","Lácteo","8401870"],
+        ["4","Butter","Lácteo","8315290"],
+        ["5","Soda","Bebida","8224010"]
+      ];
+
+      const csv = rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "top5_products.csv";
+      link.click();
+
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
